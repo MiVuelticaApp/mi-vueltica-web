@@ -65,16 +65,16 @@ Brand rules for the site: no emojis, blue `#0b2f7a`, red `#c8102e` and white, an
 ## Project structure
 
 ```
-├── public/              # Everything served on the web
-│   ├── index.html       # Single page
+├── public/            # Everything served on the web
+│   ├── index.html     # Single page
 │   ├── css/
-│   │   ├── tokens.css   # Design tokens (colors, typography, spacing)
-│   │   └── site.css     # Site styles
-│   ├── js/main.js       # Store links, filters and animations
-│   └── img/             # Logos
-├── server.js            # Static server (no dependencies)
+│   │   ├── tokens.css # Design tokens (colors, typography, spacing)
+│   │   └── site.css   # Site styles
+│   ├── js/main.js     # Store links, filters and animations
+│   └── img/           # Logos
+├── server.js          # Static server (no dependencies)
 ├── package.json
-└── railway.json         # Deployment settings
+└── railway.json       # Deployment settings
 ```
 
 ## Deployment
