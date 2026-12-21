@@ -9,7 +9,7 @@
 ------------------------------------------------------------------- */
 const STORE_LINKS = {
   appStore: '',   // ej: 'https://apps.apple.com/cr/app/mi-vueltica/id0000000000'
-  googlePlay: '', // ej: 'https://play.google.com/store/apps/details?id=com.mivueltica.app'
+  googlePlay: '', // ej: 'https://play.google.com/store/apps/details?id=cr.mivueltica.app'
 };
 
 (function setupStores() {
