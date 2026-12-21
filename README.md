@@ -56,6 +56,8 @@ $env:PORT=8080; npm start
 | Setting | Where |
 |---|---|
 | `PORT` | Environment variable, default 3000 (Railway sets it) |
+| `APPLE_TEAM_ID` | Environment variable: Apple Developer Team ID. Serves `/.well-known/apple-app-site-association` so iOS opens `/vueltica/<id>` links in the app (404 while unset) |
+| `ANDROID_SHA256_CERT_FINGERPRINTS` | Environment variable: SHA-256 fingerprints of the app's signing certificates, comma separated (Play Console app signing key, plus the EAS keystore for test APKs). Serves `/.well-known/assetlinks.json` for Android App Links (404 while unset) |
 | App Store / Google Play links | `STORE_LINKS` in [`public/js/main.js`](public/js/main.js) |
 | Texts and catalog plans | [`public/index.html`](public/index.html): each plan is an `<article class="plan">`, and `data-aud` (`student`, `family`, `senior`) sets the filters it appears in |
 | Colors and spacing | Variables in [`public/css/tokens.css`](public/css/tokens.css) |
@@ -68,6 +70,7 @@ Brand rules for the site: no emojis, blue `#0b2f7a`, red `#c8102e` and white, an
 ├── public/             # Everything served on the web
 │   ├── index.html      # Landing page
 │   ├── privacidad.html # Privacy notice, served at /privacidad
+│   ├── vueltica.html   # Shared plan links (/vueltica/<id>) without the app installed
 │   ├── css/
 │   │   ├── tokens.css  # Design tokens (colors, typography, spacing)
 │   │   └── site.css    # Site styles

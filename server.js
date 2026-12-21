@@ -27,6 +27,39 @@ const SECURITY_HEADERS = {
   'X-Frame-Options': 'SAMEORIGIN',
 };
 
+// Links de la app (https://<dominio>/vueltica/<id>). Cada archivo se sirve solo si su variable está configurada.
+// APPLE_TEAM_ID: Team ID de Apple Developer (10 caracteres).
+// ANDROID_SHA256_CERT_FINGERPRINTS: huellas SHA-256 de los certificados de firma, separadas por coma
+// (Play Console › Integridad de la app › Firma de apps, y la de EAS para el APK de pruebas).
+const APP_ID = 'cr.mivueltica.app';
+const APPLE_TEAM_ID = (process.env.APPLE_TEAM_ID || '').trim();
+const ANDROID_FINGERPRINTS = (process.env.ANDROID_SHA256_CERT_FINGERPRINTS || '')
+  .split(',')
+  .map((f) => f.trim())
+  .filter(Boolean);
+
+const appleAppSiteAssociation = APPLE_TEAM_ID
+  ? JSON.stringify({
+      applinks: {
+        details: [{ appIDs: [`${APPLE_TEAM_ID}.${APP_ID}`], components: [{ '/': '/vueltica/*' }] }],
+      },
+    })
+  : '';
+const assetLinks = ANDROID_FINGERPRINTS.length
+  ? JSON.stringify([
+      {
+        relation: ['delegate_permission/common.handle_all_urls'],
+        target: { namespace: 'android_app', package_name: APP_ID, sha256_cert_fingerprints: ANDROID_FINGERPRINTS },
+      },
+    ])
+  : '';
+
+const WELL_KNOWN = {
+  '/.well-known/apple-app-site-association': appleAppSiteAssociation,
+  '/apple-app-site-association': appleAppSiteAssociation,
+  '/.well-known/assetlinks.json': assetLinks,
+};
+
 function send(res, status, body, headers = {}) {
   res.writeHead(status, { ...SECURITY_HEADERS, ...headers });
   res.end(body);
@@ -43,6 +76,19 @@ const server = http.createServer((req, res) => {
   } catch {
     return send(res, 400, 'Bad Request');
   }
+
+  // Archivos de verificación de los links de la app (iOS universal links, Android App Links)
+  const wellKnown = WELL_KNOWN[pathname];
+  if (wellKnown !== undefined) {
+    if (!wellKnown) return send(res, 404, 'Not Found');
+    return send(res, 200, req.method === 'HEAD' ? '' : wellKnown, {
+      'Content-Type': TYPES['.json'],
+      'Cache-Control': 'public, max-age=3600',
+    });
+  }
+
+  // Links compartidos desde la app: /vueltica/<id> sin la app instalada
+  if (/^\/vueltica\/[^/]+\/?$/.test(pathname)) pathname = '/vueltica.html';
 
   if (pathname.endsWith('/')) pathname += 'index.html';
   // URLs sin extensión: /privacidad sirve public/privacidad.html
