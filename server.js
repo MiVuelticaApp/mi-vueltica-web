@@ -45,6 +45,8 @@ const server = http.createServer((req, res) => {
   }
 
   if (pathname.endsWith('/')) pathname += 'index.html';
+  // URLs sin extensión: /privacidad sirve public/privacidad.html
+  else if (!path.extname(pathname)) pathname += '.html';
   const filePath = path.join(ROOT, pathname);
 
   // Evita salir de /public

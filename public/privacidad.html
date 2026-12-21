@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es-CR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aviso de privacidad · Mi VuelTica</title>
+  <meta name="description" content="Qué datos guarda Mi VuelTica, para qué, quién los ve y cómo eliminar tu cuenta (Ley 8968).">
+  <meta name="theme-color" content="#0b2f7a">
+
+  <link rel="icon" type="image/png" href="/img/app-icon.png">
+  <link rel="apple-touch-icon" href="/img/app-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <header class="nav is-scrolled">
+    <div class="container nav__inner">
+      <a class="nav__logo" href="/" aria-label="Mi VuelTica, inicio">
+        <img src="/img/logo-full.png" alt="Mi VuelTica" width="444" height="195">
+      </a>
+      <a class="btn btn--red nav__cta" href="/#descargar">Descargar</a>
+    </div>
+  </header>
+
+  <!--
+    Mismo texto que el aviso de la app (mi-vueltica-app, src/config/legal.ts, PRIVACY_NOTICE).
+    Si cambia allá, cambia aquí con la misma versión.
+  -->
+  <main id="contenido" class="section legal">
+    <div class="container legal__inner">
+      <p class="eyebrow">Ley 8968</p>
+      <h1 class="section__title">Aviso de privacidad</h1>
+      <p class="legal__meta">Versión del 13 de noviembre de 2026</p>
+
+      <h2>Qué guardamos</h2>
+      <ul>
+        <li>Tu nombre y tu correo, tal como los entrega Google o Apple al iniciar sesión.</li>
+        <li>Lo que aportás: vuelticas sugeridas (con sus fotos), reseñas, verificaciones, reportes y votos de moderación.</li>
+        <li>Tus guardados, tu provincia si la elegís, tus puntos y nivel, y tus preferencias de notificaciones.</li>
+        <li>Las fotos se guardan sin datos de ubicación ni metadatos: el servidor los elimina al subirlas.</li>
+        <li>Tu ubicación se usa solo mientras usás la app para mostrarte planes cerca, y no se guarda.</li>
+      </ul>
+
+      <h2>Para qué</h2>
+      <p>Para que puedas guardar planes, aportar a la comunidad y escribir reseñas, y para moderar lo que se publica.</p>
+
+      <h2>Quién lo ve</h2>
+      <ul>
+        <li>Las vuelticas y reseñas publicadas muestran tu nombre (nombre e inicial del apellido). Los reportes son anónimos.</li>
+        <li>Tu correo no se muestra a nadie. El equipo de Mi VuelTica puede ver tus aportes para moderarlos.</li>
+      </ul>
+
+      <h2>Responsable</h2>
+      <p>El equipo de Mi VuelTica. Contacto: <a href="mailto:mivuelticacr@gmail.com">mivuelticacr@gmail.com</a>.</p>
+
+      <h2>Tus derechos</h2>
+      <ul>
+        <li>Podés consultar y descargar tus datos (Ajustes › Descargar mis datos), corregirlos y pedir que se eliminen.</li>
+        <li>Podés retirar tu consentimiento en cualquier momento eliminando tu cuenta (Ajustes › Eliminar cuenta): se borran tus datos personales y tus reseñas.</li>
+      </ul>
+
+      <h2 id="eliminar-cuenta">Eliminar tu cuenta</h2>
+      <p>Desde la app: Ajustes › Eliminar cuenta. Se borra al momento, con tus datos personales y tus reseñas.</p>
+      <p>
+        Si ya no tenés la app, escribinos a
+        <a href="mailto:mivuelticacr@gmail.com?subject=Eliminar%20mi%20cuenta">mivuelticacr@gmail.com</a>
+        desde el correo con el que iniciaste sesión, con el asunto «Eliminar mi cuenta», y la eliminamos por vos.
+      </p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="footer__tag">Salir sin gastar sí se puede.</p>
+      <nav class="footer__links" aria-label="Pie de página">
+        <div class="footer__link-group">
+          <a href="/">Inicio</a>
+          <span class="footer__sep" aria-hidden="true">·</span>
+          <a href="/#descargar">Descargar</a>
+        </div>
+      </nav>
+      <p class="footer__copy">© <span data-year>2026</span> Mi VuelTica · Hecho en Costa Rica</p>
+    </div>
+  </footer>
+
+  <script>document.querySelectorAll('[data-year]').forEach((n) => (n.textContent = new Date().getFullYear()));</script>
+</body>
+</html>

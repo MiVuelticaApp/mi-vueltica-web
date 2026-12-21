@@ -703,6 +703,20 @@ svg { flex-shrink: 0; }
 }
 .cta__lead { font-size: var(--text-lg); opacity: .88; margin: 0 0 var(--space-8); max-width: 40ch; }
 
+/* ---------- Páginas legales ---------- */
+
+.legal__inner { max-width: 72ch; }
+.legal__meta { margin: 0 0 var(--space-8); color: var(--color-on-surface-variant); }
+.legal h2 {
+  margin: var(--space-8) 0 var(--space-3);
+  font-size: var(--text-lg);
+  color: var(--color-brand);
+}
+.legal p, .legal li { line-height: var(--leading-body); }
+.legal ul { padding-left: var(--space-6); }
+.legal li + li { margin-top: var(--space-2); }
+.legal a { color: var(--color-brand); }
+
 /* ---------- Footer ---------- */
 
 .footer {
