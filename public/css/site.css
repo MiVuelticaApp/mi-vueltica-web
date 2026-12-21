@@ -717,6 +717,14 @@ svg { flex-shrink: 0; }
 .legal li + li { margin-top: var(--space-2); }
 .legal a { color: var(--color-brand); }
 
+/* ---------- Link compartido (vueltica.html) ---------- */
+
+.cta--page { min-height: 100vh; display: flex; align-items: center; }
+.cta__open { margin-bottom: var(--space-6); }
+.cta__open[hidden] { display: none; }
+.cta__home { margin-top: var(--space-8); color: #fff; opacity: .8; }
+.cta__home:hover { opacity: 1; }
+
 /* ---------- Footer ---------- */
 
 .footer {
